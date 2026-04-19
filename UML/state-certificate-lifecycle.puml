@@ -1,0 +1,11 @@
+@startuml
+[*] --> Draft
+Draft --> Valid : issue certificate
+Valid --> Revoked : revoke certificate
+Valid --> Tampered : integrity mismatch detected
+Revoked --> Revoked : verify / remain revoked
+Tampered --> Tampered : verify / remain tampered
+Revoked --> [*]
+Tampered --> [*]
+Valid --> [*]
+@enduml

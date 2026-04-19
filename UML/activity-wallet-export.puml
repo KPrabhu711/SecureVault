@@ -1,0 +1,17 @@
+@startuml
+start
+:Student logs in;
+:Open wallet dashboard;
+:Load certificates from wallet;
+:Apply search/filter if provided;
+:Show consolidated list;
+:Open certificate detail;
+:Render QR code;
+if (Export requested?) then (yes)
+  :Generate PDF layout;
+  :Embed certificate data and QR;
+  :Log export action;
+  :Download PDF;
+endif
+stop
+@enduml

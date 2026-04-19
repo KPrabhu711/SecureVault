@@ -1,0 +1,30 @@
+# Maven / Java
+target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+data/
+*.mv.db
+*.trace.db
+
+# Logs
+*.log
+
+# Environment / local overrides
+.env
+application-local.properties
+
+# H2 console temp files
+*.h2.db

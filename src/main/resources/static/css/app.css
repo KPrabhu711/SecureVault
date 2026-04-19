@@ -1,0 +1,223 @@
+@import url('https://www.nerdfonts.com/assets/css/webfont.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+:root {
+    --vault-bg: #09020d;
+    --vault-panel: #14081b;
+    --vault-panel-2: #1d0b27;
+    --vault-border: #4f1a59;
+    --vault-pink: #ff4fd8;
+    --vault-pink-2: #ff7be5;
+    --vault-text: #ffd8f8;
+    --vault-muted: #d18bc1;
+}
+
+html, body {
+    background: radial-gradient(circle at top, #220829 0%, var(--vault-bg) 55%);
+    color: var(--vault-text);
+    font-family: 'SauceCodePro Nerd Font', 'JetBrains Mono', monospace;
+}
+
+body.bg-light,
+.bg-light {
+    background: radial-gradient(circle at top, #220829 0%, var(--vault-bg) 55%) !important;
+    color: var(--vault-text) !important;
+}
+
+.navbar,
+.bg-white,
+.table-light {
+    background: rgba(20, 8, 27, 0.92) !important;
+    color: var(--vault-text) !important;
+    border-color: var(--vault-border) !important;
+}
+
+.navbar .nav-link,
+.navbar-brand,
+a {
+    color: var(--vault-pink);
+}
+
+a:hover,
+.navbar .nav-link:hover,
+.navbar-brand:hover {
+    color: var(--vault-pink-2);
+}
+
+.card,
+.form-control,
+.form-select,
+.alert,
+.table {
+    background: rgba(20, 8, 27, 0.94);
+    color: var(--vault-text);
+    border: 1px solid var(--vault-border);
+    border-radius: 1rem;
+}
+
+.form-control,
+.form-select {
+    box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--vault-panel-2);
+    color: var(--vault-text);
+    border-color: var(--vault-pink);
+    box-shadow: 0 0 0 0.2rem rgba(255, 79, 216, 0.18);
+}
+
+.btn-primary,
+.badge.bg-primary-subtle {
+    background: linear-gradient(135deg, #ff4fd8, #ff1fa6) !important;
+    border-color: #ff4fd8 !important;
+    color: #180411 !important;
+}
+
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-dark,
+.btn-outline-danger,
+.btn-outline-secondary:hover,
+.btn-outline-primary:hover,
+.btn-outline-dark:hover,
+.btn-outline-danger:hover {
+    border-color: var(--vault-pink);
+    color: var(--vault-pink);
+    background: transparent;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px rgba(255, 79, 216, 0.2);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-secondary:hover,
+.btn-outline-dark:hover,
+.btn-outline-danger:hover {
+    background: rgba(255, 79, 216, 0.08);
+}
+
+.text-secondary,
+.small,
+.lead {
+    color: var(--vault-muted) !important;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem;
+    background: transparent;
+    color: var(--vault-text);
+    border-bottom-color: rgba(255, 79, 216, 0.15);
+}
+
+.alert-success {
+    background: rgba(36, 95, 62, 0.2);
+}
+
+.alert-danger {
+    background: rgba(141, 21, 72, 0.22);
+}
+
+.alert-secondary {
+    background: rgba(64, 23, 77, 0.35);
+}
+
+img {
+    border-radius: 0.75rem;
+}
+
+.verify-or {
+    position: relative;
+    text-align: center;
+    margin: 1.35rem 0;
+}
+
+.verify-or::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 1px solid rgba(255, 79, 216, 0.22);
+}
+
+.verify-or span {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 0 0.85rem;
+    background: var(--vault-panel);
+    color: var(--vault-pink);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+}
+
+.file-accent::file-selector-button {
+    margin-right: 1rem;
+    border: 0;
+    border-right: 1px solid rgba(255, 79, 216, 0.18);
+    background: linear-gradient(135deg, #ff4fd8, #ff1fa6);
+    color: #180411;
+    padding: 0.7rem 1rem;
+    font-weight: 700;
+}
+
+.record-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.record-card {
+    padding: 1rem;
+    border: 1px solid rgba(255, 79, 216, 0.14);
+    border-radius: 1rem;
+    background: rgba(29, 11, 39, 0.55);
+}
+
+.record-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.record-label {
+    color: var(--vault-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+}
+
+.record-value {
+    color: var(--vault-text);
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.record-file,
+.mono-wrap {
+    font-size: 0.88rem;
+}
+
+.record-revoke {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+@media (max-width: 991.98px) {
+    .record-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .record-grid,
+    .record-revoke {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,13 @@
+@startuml
+[*] --> Submitted
+Submitted --> NotFound : certificate missing
+Submitted --> Revoked : revoked status detected
+Submitted --> IntegrityCheck : certificate exists and active
+IntegrityCheck --> Tampered : hash or signature mismatch
+IntegrityCheck --> Valid : integrity passed
+NotFound --> Logged
+Revoked --> Logged
+Tampered --> Logged
+Valid --> Logged
+Logged --> [*]
+@enduml

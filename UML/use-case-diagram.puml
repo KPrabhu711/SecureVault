@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor Institution
+actor Student
+actor Verifier
+actor "System Admin" as Admin
+
+rectangle SecureVault {
+  usecase "Login / Authenticate" as UC1
+  usecase "Issue Certificate" as UC2
+  usecase "Digital Sign Certificate" as UC3
+  usecase "Revoke Certificate" as UC4
+  usecase "View Wallet" as UC5
+  usecase "Search Certificates" as UC6
+  usecase "Export Certificate PDF" as UC7
+  usecase "Verify Credential" as UC8
+  usecase "Validate Hash / Signature" as UC9
+  usecase "Manage Institutions" as UC10
+  usecase "View Audit Logs" as UC11
+}
+
+Institution --> UC1
+Institution --> UC2
+Institution --> UC4
+Student --> UC1
+Student --> UC5
+Student --> UC6
+Student --> UC7
+Verifier --> UC8
+Admin --> UC1
+Admin --> UC4
+Admin --> UC10
+Admin --> UC11
+UC2 .> UC3 : <<include>>
+UC8 .> UC9 : <<include>>
+@enduml

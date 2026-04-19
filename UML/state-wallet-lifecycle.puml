@@ -1,0 +1,10 @@
+@startuml
+[*] --> Empty
+Empty --> Populated : first certificate issued
+Populated --> Searching : apply filters
+Searching --> Populated : clear filters
+Populated --> ViewingDetail : open certificate detail
+ViewingDetail --> Exporting : export PDF
+Exporting --> ViewingDetail : export completed
+ViewingDetail --> Populated : back to list
+@enduml

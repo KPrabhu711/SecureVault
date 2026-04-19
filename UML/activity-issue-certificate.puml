@@ -1,0 +1,21 @@
+@startuml
+start
+:Institution logs in;
+:Open issue certificate form;
+:Enter student and course details;
+:Validate input;
+if (Duplicate active certificate?) then (yes)
+  :Show duplicate error;
+  stop
+endif
+:Build canonical payload;
+:Generate SHA-256 hash;
+:Digitally sign hash;
+:Create certificate record;
+:Generate QR token and verification URL;
+:Store certificate in database;
+:Add certificate to student wallet;
+:Mark status VALID;
+:Write audit log;
+stop
+@enduml

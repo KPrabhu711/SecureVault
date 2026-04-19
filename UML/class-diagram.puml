@@ -1,0 +1,56 @@
+@startuml
+class User {
+  +id: Long
+  +fullName: String
+  +email: String
+  +passwordHash: String
+  +role: Role
+  +active: boolean
+}
+class Student {
+  +studentIdentifier: String
+  +universityRegNo: String
+}
+class Institution {
+  +institutionCode: String
+  +institutionName: String
+  +contactEmail: String
+  +publicKey: String
+  +privateKey: String
+}
+class Wallet
+class Certificate {
+  +certificateId: String
+  +courseName: String
+  +status: CertificateStatus
+  +payloadHash: String
+  +digitalSignature: String
+  +qrToken: String
+}
+class AuditLog
+class VerificationLog
+interface CertificateService
+interface VerificationService
+interface WalletService
+interface InstitutionService
+interface AuditLogService
+interface CryptoService
+interface QrCodeService
+interface PdfExportService
+interface CertificateIssuanceFacade
+interface CertificateLookupStrategy
+
+User "1" -- "0..1" Student
+User "1" -- "0..1" Institution
+Student "1" -- "1" Wallet
+Wallet "1" -- "0..*" Certificate
+Student "1" -- "0..*" Certificate
+Institution "1" -- "0..*" Certificate
+
+CertificateService ..> CertificateIssuanceFacade
+VerificationService ..> CertificateLookupStrategy
+CertificateIssuanceFacade ..> CryptoService
+CertificateIssuanceFacade ..> AuditLogService
+PdfExportService ..> QrCodeService
+PdfExportService ..> AuditLogService
+@enduml

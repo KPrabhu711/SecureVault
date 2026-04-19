@@ -1,0 +1,20 @@
+@startuml
+start
+:Institution/Admin logs in;
+:Search and select certificate;
+:Check authority;
+if (Authorized?) then (no)
+  :Show unauthorized message;
+  stop
+endif
+if (Already revoked?) then (yes)
+  :Show already revoked notice;
+  stop
+endif
+:Capture revoke reason;
+:Update status to REVOKED;
+:Persist revokedAt timestamp;
+:Save revoke reason;
+:Write audit log;
+stop
+@enduml

@@ -1,0 +1,12 @@
+@startuml
+[*] --> Anonymous
+Anonymous --> Authenticating : submit login
+Authenticating --> Authenticated : success
+Authenticating --> Anonymous : failure
+Authenticated --> StudentSession : role student
+Authenticated --> InstitutionSession : role institution
+Authenticated --> AdminSession : role admin
+StudentSession --> Anonymous : logout
+InstitutionSession --> Anonymous : logout
+AdminSession --> Anonymous : logout
+@enduml
