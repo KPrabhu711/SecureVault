@@ -20,6 +20,43 @@ import java.util.Base64;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
+/**
+ * DESIGN PATTERN: Strategy Pattern with Multiple Implementations
+ * DESIGN PRINCIPLES: OCP (Open/Closed), SRP (Single Responsibility), DIP (Dependency Inversion)
+ *
+ * This service demonstrates the Strategy Pattern for flexible certificate lookup and verification.
+ *
+ * DESIGN PATTERNS APPLIED:
+ * - Strategy Pattern (Behavioral): Uses CertificateLookupStrategy implementations to support
+ *   multiple lookup modes (by Certificate ID, by QR Token, by PDF upload) without modifying
+ *   the verification logic. New lookup strategies can be added without changing this class.
+ *
+ * - Factory Pattern: VerificationResultFactory is used to create consistent verification result DTOs
+ *   based on verification status, ensuring consistent response structure.
+ *
+ * DESIGN PRINCIPLES APPLIED:
+ * - Open/Closed Principle (OCP): Open for extension of new lookup strategies (CertificateIdLookupStrategy,
+ *   QrTokenLookupStrategy can be extended or new ones added) without modifying verification logic.
+ *
+ * - Single Responsibility Principle (SRP): Focused on orchestrating verification workflow.
+ *   Specific lookup logic is delegated to strategy implementations.
+ *
+ * - Dependency Inversion Principle (DIP): Depends on CertificateLookupStrategy interface,
+ *   not concrete implementations. Strategies are injected by Spring.
+ *
+ * VERIFICATION WORKFLOW:
+ * 1. Determine if PDF was uploaded and compute its hash
+ * 2. Select appropriate lookup strategy based on input type
+ * 3. Locate certificate record
+ * 4. Check if certificate is revoked
+ * 5. Verify hash matches stored payload hash
+ * 6. Verify digital signature using institution public key
+ * 7. Return status: VALID, TAMPERED, REVOKED, or NOT_FOUND
+ * 8. Log verification attempt with mode and outcome
+ *
+ * The strategy pattern allows new verification methods to be added (e.g., biometric verification,
+ * blockchain-based verification) without modifying this core verification logic.
+ */
 @Service
 public class VerificationServiceImpl implements VerificationService {
 

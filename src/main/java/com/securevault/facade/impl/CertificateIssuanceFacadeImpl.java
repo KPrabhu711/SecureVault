@@ -22,6 +22,41 @@ import java.util.Base64;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+/**
+ * DESIGN PATTERN: Facade Implementation
+ * DESIGN PRINCIPLES: DIP (Dependency Inversion), SRP (Single Responsibility), OCP (Open/Closed)
+ *
+ * This class implements the CertificateIssuanceFacade to orchestrate the complex certificate issuance workflow.
+ *
+ * DESIGN PRINCIPLES APPLIED:
+ * - Dependency Inversion Principle (DIP): Depends on service interfaces, not concrete implementations.
+ *   All dependencies are injected as interfaces (CryptoService, not JcaCryptoAdapter directly).
+ *
+ * - Single Responsibility Principle (SRP): Responsible ONLY for orchestrating issuance workflow.
+ *   Individual concerns (crypto, audit, persistence) are delegated to specialized services.
+ *
+ * - Open/Closed Principle (OCP): Open for extension (new signing algorithms) through service abstractions,
+ *   closed for modification (core issuance logic remains stable).
+ *
+ * - Separation of Concerns: Clear separation between:
+ *   * Validation logic (duplicate check, approval status)
+ *   * Cryptographic operations (delegated to CryptoService)
+ *   * Persistence operations (delegated to repositories)
+ *   * Audit operations (delegated to AuditLogService)
+ *
+ * WORKFLOW ORCHESTRATION:
+ * 1. Validate institution exists and is approved
+ * 2. Validate student exists
+ * 3. Check for duplicate active certificates
+ * 4. Generate certificate ID and QR token
+ * 5. Compute SHA-256 hash of PDF payload
+ * 6. Sign hash using institution private key (RSA digital signature)
+ * 7. Store certificate with signature and hash
+ * 8. Link certificate to student wallet
+ * 9. Record audit log entry
+ *
+ * This orchestration ensures ACID compliance and maintains data integrity throughout the issuance process.
+ */
 @Service
 public class CertificateIssuanceFacadeImpl implements CertificateIssuanceFacade {
 
