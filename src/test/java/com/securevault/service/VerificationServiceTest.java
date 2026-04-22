@@ -18,6 +18,7 @@ import com.securevault.model.enums.VerificationStatus;
 import com.securevault.repository.VerificationLogRepository;
 import com.securevault.service.impl.VerificationServiceImpl;
 import com.securevault.strategy.lookup.CertificateIdLookupStrategy;
+import com.securevault.strategy.lookup.PdfHashLookupStrategy;
 import com.securevault.util.CertificatePayloadBuilder;
 import java.time.LocalDate;
 import java.util.Base64;
@@ -75,7 +76,10 @@ class VerificationServiceTest {
         lenient().when(cryptoService.generateHash(any(byte[].class))).thenReturn("stored-hash");
         lenient().when(cryptoService.verifySignature("stored-hash", "signature", "public-key")).thenReturn(true);
         return new VerificationServiceImpl(
-            List.of(new CertificateIdLookupStrategy(certificateRepository)),
+            List.of(
+                new CertificateIdLookupStrategy(certificateRepository),
+                new PdfHashLookupStrategy(certificateRepository)
+            ),
             certificateRepository,
             new VerificationResultFactory(),
             verificationLogRepository,

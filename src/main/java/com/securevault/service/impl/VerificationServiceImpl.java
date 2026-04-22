@@ -111,16 +111,21 @@ public class VerificationServiceImpl implements VerificationService {
 
     private Certificate resolveCertificate(VerificationForm form, String uploadedHash) {
         if (form.getLookupValue() != null && !form.getLookupValue().isBlank()) {
-            CertificateLookupStrategy strategy = lookupStrategies.stream()
-                .filter(candidate -> candidate.supports(form.getLookupType()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unsupported verification mode"));
+            CertificateLookupStrategy strategy = resolveStrategy(form.getLookupType());
             return strategy.lookup(form.getLookupValue()).orElse(null);
         }
         if (uploadedHash == null) {
             return null;
         }
-        return certificateRepository.findByPayloadHash(uploadedHash).orElse(null);
+        CertificateLookupStrategy strategy = resolveStrategy("PDF");
+        return strategy.lookup(uploadedHash).orElse(null);
+    }
+
+    private CertificateLookupStrategy resolveStrategy(String lookupType) {
+        return lookupStrategies.stream()
+            .filter(candidate -> candidate.supports(lookupType))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("Unsupported verification mode"));
     }
 
     private String uploadedFileHash(VerificationForm form) {
